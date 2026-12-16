@@ -1,0 +1,18 @@
+name: thock
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  type:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: scorchy38/thock@v1
+        with:
+          repos: 5
+          private: true
+          token: ${{ secrets.THOCK_TOKEN }}
+          exclude: seed-deck, modal-functions, raccoonai-docs
